@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR — Luxury Watches</title>
+    <style>
+        :root{
+            --black:#000;
+            --white:#fff;
+            --gray:#888;
+            --light-gray:#f0f0f0;
+            --gold:#c9a961;
+        }
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+        body{
+            font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+            background:var(--white);
+            color:var(--black);
+            scroll-behavior:smooth;
+        }
+        /* NAVBAR */
+        nav{
+            position:fixed;
+            top:0;
+            width:100%;
+            background:rgba(0,0,0,.85);
+            backdrop-filter:blur(10px);
+            z-index:999;
+            padding:20px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .logo{
+            font-size:24px;
+            letter-spacing:4px;
+            color:var(--white);
+            font-weight:700;
+        }
+        .nav-links{
+            display:flex;
+            gap:30px;
+            list-style:none;
+        }
+        .nav-links a{
+            color:var(--white);
+            text-decoration:none;
+            font-size:14px;
+            letter-spacing:2px;
+            transition:.3s;
+        }
+        .nav-links a:hover{
+            color:var(--gold);
+        }
+        /* HERO */
+        .hero{
+            height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:var(--black);
+            color:var(--white);
+            position:relative;
+            overflow:hidden;
+        }
+        .hero-text{
+            text-align:center;
+            z-index:2;
+        }
+        .hero-text h1{
+            font-size:80px;
+            letter-spacing:8px;
+            margin-bottom:20px;
+        }
+        .hero-text p{
+            font-size:20px;
+            letter-spacing:3px;
+            margin-bottom:40px;
+            color:var(--gray);
+        }
+        .btn{
+            border:1px solid var(--white);
+            padding:14px 40px;
+            color:var(--white);
+            text-decoration:none;
+            letter-spacing:2px;
+            transition:.4s;
+        }
+        .btn:hover{
+            background:var(--white);
+            color:var(--black);
+        }
+        /* PRODUCTS */
+        .products{
+            padding:100px 40px;
+            background:var(--light-gray);
+        }
+        .section-title{
+            text-align:center;
+            font-size:48px;
+            letter-spacing:4px;
+            margin-bottom:70px;
+        }
+        .grid{
+            max-width:1200px;
+            margin:0 auto;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+            gap:40px;
+        }
+        .card{
+            background:var(--white);
+            border-radius:12px;
+            overflow:hidden;
+            box-shadow:0 10px 25px rgba(0,0,0,.08);
+            transition:.4s;
+            opacity:0;
+            transform:translateY(30px);
+        }
+        .card.visible{
+            opacity:1;
+            transform:translateY(0);
+        }
+        .card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 15px 35px rgba(0,0,0,.15);
+        }
+        .card-img{
+            height:280px;
+            background:var(--black);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:var(--white);
+            font-size:60px;
+            letter-spacing:4px;
+        }
+        .card-body{
+            padding:25px;
+        }
+        .card h3{
+            font-size:22px;
+            letter-spacing:2px;
+            margin-bottom:10px;
+        }
+        .price{
+            font-size:20px;
+            color:var(--gold);
+            margin-bottom:15px;
+        }
+        .card p{
+            color:var(--gray);
+            line-height:1.5;
+            margin-bottom:20px;
+        }
+        .card .btn{
+            display:inline-block;
+            background:var(--black);
+            color:var(--white);
+            border:none;
+            padding:10px 25px;
+            cursor:pointer;
+        }
+        .card .btn:hover{
+            background:var(--gold);
+            color:var(--black);
+        }
+        /* PARALLAX QUOTE */
+        .quote{
+            background:var(--black);
+            color:var(--white);
+            padding:120px 40px;
+            text-align:center;
+        }
+        .quote h2{
+            font-size:40px;
+            letter-spacing:4px;
+            max-width:800px;
+            margin:0 auto;
+            line-height:1.4;
+        }
+        /* FOOTER */
+        footer{
+            background:var(--black);
+            color:var(--white);
+            text-align:center;
+            padding:40px 20px;
+        }
+        .social{
+            margin-bottom:20px;
+        }
+        .social a{
+            color:var(--white);
+            margin:0 15px;
+            font-size:22px;
+            transition:.3s;
+        }
+        .social a:hover{
+            color:var(--gold);
+        }
+        /* RESPONSIVE */
+        @media(max-width:768px){
+            .hero-text h1{font-size:48px;}
+            .nav-links{gap:15px;font-size:12px;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">NOIR</div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Collection</a></li>
+        <li><a href="#quote">Story</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>TIME IN GOLD</h1>
+        <p>Hand-built Swiss luxury, distilled to black & white.</p>
+        <a href="#products" class="btn">EXPLORE COLLECTION</a>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+    <h2 class="section-title">SIGNATURE TIMEPIECES</h2>
+    <div class="grid">
+        <!-- Card 1 -->
+        <div class="card">
+            <div class="card-img">ONYX</div>
+            <div class="card-body">
+                <h3>Onyx Royal</h3>
+                <div class="price">$12,400</div>
+                <p>Matte-black PVD steel case, sapphire crystal, automatic movement with 70 h reserve.</p>
+                <a href="#" class="btn">Details</a>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card">
+            <div class="card-img">PEARL</div>
+            <div class="card-body">
+                <h3>Pearl Eclipse</h3>
+                <div class="price">$9,800</div>
+                <p>Mirror-polished white ceramic, diamond-cut indexes, moon-phase complication.</p>
+                <a href="#" class="btn">Details</a>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card">
+            <div class="card-img">SHADOW</div>
+            <div class="card-body">
+                <h3>Shadow GMT</h3>
+                <div class="price">$15,200</div>
+                <p>Monobloc titanium case, black dial, second-time-zone hand, water-resistant 300 m.</p>
+                <a href="#" class="btn">Details</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote" id="quote">
+    <h2>"Luxury is not excess; it is the elimination of the unnecessary."</h2>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <div class="social">
+        <a href="#">◆</a>
+        <a href="#">◇</a>
+        <a href="#">◈</a>
+    </div>
+    <p>&copy; 2024 NOIR. All rights reserved.</p>
+</footer>
+
+<script>
+    // smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click',e=>{
+            e.preventDefault();
+            document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+        });
+    });
+
+    // reveal cards on scroll
+    const cards=document.querySelectorAll('.card');
+    const io=new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>entry.isIntersecting && entry.target.classList.add('visible'));
+    },{threshold:.2});
+    cards.forEach(card=>io.observe(card));
+</script>
+
+</body>
+</html>
